@@ -1,0 +1,13 @@
+Race,Sex,GroupTotal,YesCount,RateWithinGroupPct,ShareOfAllYesCasesPct
+American Indian/Alaskan Native,Female,2799,262,9.36,0.96
+American Indian/Alaskan Native,Male,2403,280,11.65,1.02
+Asian,Female,3890,87,2.24,0.32
+Asian,Male,4178,179,4.28,0.65
+Black,Female,13573,985,7.26,3.6
+Black,Male,9366,744,7.94,2.72
+Hispanic,Female,14563,703,4.83,2.57
+Hispanic,Male,12883,740,5.74,2.7
+Other,Female,5480,385,7.03,1.41
+Other,Male,5448,501,9.2,1.83
+White,Female,127500,8812,6.91,32.19
+White,Male,117712,13695,11.63,50.03

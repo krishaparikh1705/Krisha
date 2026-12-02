@@ -1,0 +1,13 @@
+Disease,Column,Sex,YesCount,PercentOfDiseaseCases
+Heart disease,HeartDisease,Female,11234,41.04
+Heart disease,HeartDisease,Male,16139,58.96
+Stroke,Stroke,Female,6427,53.25
+Stroke,Stroke,Male,5642,46.75
+Diabetes,Diabetic,Female,20306,49.77
+Diabetes,Diabetic,Male,20496,50.23
+Asthma,Asthma,Female,26261,61.25
+Asthma,Asthma,Male,16611,38.75
+Kidney disease,KidneyDisease,Female,6454,54.79
+Kidney disease,KidneyDisease,Male,5325,45.21
+Skin cancer,SkinCancer,Female,15023,50.38
+Skin cancer,SkinCancer,Male,14796,49.62

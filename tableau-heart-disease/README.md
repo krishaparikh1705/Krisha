@@ -1,0 +1,124 @@
+# Heart Disease Dashboard: Tableau Challenge 5
+
+I built a dashboard on heart disease risk using CDC data, looking at background
+risk factors like age, gender and race, and behavioural factors like tobacco
+use, alcohol drinking and physical inactivity.
+
+## The data
+
+The data comes from the Centers for Disease Control and Prevention (CDC),
+through Kaggle: "Personal Key Indicators of Heart Disease".
+It is 319,795 people, 18 columns, and it was cleaned before I got it.
+There were no missing values in any column.
+
+The columns are survey answers: whether the person has heart disease,
+their BMI, smoking, alcohol drinking, stroke, physical and mental health,
+difficulty walking, sex, age group, race, diabetes, physical activity,
+general health, sleep time, asthma, kidney disease and skin cancer.
+
+Age groups run 18 to 24 up to 80 or older. Races are White, Black, Hispanic,
+Asian, American Indian/Alaskan Native, and Other. White is by far the
+biggest group (245,212 people), so White groups have the highest counts
+even when their rates are not the highest. That count versus rate
+difference matters in questions 3 and 4, and I give both numbers.
+
+## How I did it
+
+This is a Python reproduction of the Tableau challenge. I answered the
+questions in Python with pandas and made the charts with matplotlib from
+the same data, so the numbers are exact and reproducible. There is no
+.twb or .twbx Tableau workbook file here. Run `python3 analysis.py`
+to reproduce every result CSV and chart. It expects the source CSV
+(`Heart_2020_cleaned_0_hnff.csv`) next to the script or at
+`~/workspace/user/files/Heart_2020_cleaned_0_hnff.csv`.
+
+## Answers
+
+1. **Heart disease: 27,373 people, 8.56% of everyone.** The other
+   292,422 people (91.44%) said No.
+
+2. **Highest BMI: age 45 to 49, mean BMI 29.49.** I used the mean, which
+   is Tableau's default AVG. The median tells a slightly different story:
+   the highest median BMI is age 50 to 54, at 28.32. The lowest mean BMI
+   is 18 to 24, at 25.76. Both mean and median are in `q02_bmi_by_age.csv`.
+
+3. **Strokes by race and gender: White Female has the highest number,
+   4,904 cases (40.63% of all strokes).** Next is White Male, 4,380.
+   By rate, not count, the highest is American Indian/Alaskan Native
+   Female, 6.00% of that group, then American Indian/Alaskan Native
+   Male, 5.78%, then Black Female, 5.52%. Asian groups have the lowest
+   stroke rates, 1.77% Female and 1.96% Male. Total strokes: 12,069 (3.77%).
+
+4. **Heart disease by race and gender: White Male has the highest number,
+   13,695 cases, half of all heart disease cases (50.03%).** Next is
+   White Female, 8,812. Yes, there is a clear difference between men
+   and women: men have a higher heart disease rate than women in every
+   race. The gap is smallest for Black people (7.94% Male vs 7.26%
+   Female, 0.68 points) and biggest for White people (11.63% Male vs
+   6.91% Female, 4.72 points). By rate, the highest group is American
+   Indian/Alaskan Native Male, 11.65%, just ahead of White Male, 11.63%.
+   Asian Female has the lowest rate, 2.24%.
+
+5. **Heart disease by age and gender: the most cases are in the oldest
+   groups, and mostly men.** The single biggest age and gender group is
+   70 to 74 Male, 3,037 cases (11.09% of all heart disease). The age
+   group with the most cases overall is 80 or older, 5,449 cases
+   (2,628 Female and 2,821 Male). Men are the majority of cases in
+   every age group from 45 to 49 upward, about 57% to 64% of cases.
+   Two younger groups are exactly even, which I checked in the raw
+   data: 35 to 39 has 148 Female and 148 Male, and 40 to 44 has
+   243 Female and 243 Male.
+
+6. **Strokes by age and gender: the most cases are in the oldest
+   groups, and mostly women at the top end.** The single biggest age
+   and gender group is 80 or older Female, 1,331 cases (11.03% of all
+   strokes). The age group with the most strokes overall is also
+   80 or older, 2,298 cases. Unlike heart disease, women are the
+   majority of stroke cases in most age groups, especially 40 to 44
+   (64.51% Female) and 80 or older (57.92% Female).
+
+7. **Heart disease and alcohol: the dual axis chart shows the two
+   moving in opposite directions by age.** Heart disease cases rise
+   steeply with age, from 130 cases at 18 to 24 (0.62% of that age
+   group) to 5,449 at 80 or older (22.56%). The number of people who
+   drink alcohol peaks in middle age, 2,334 at 60 to 64, then falls
+   to 682 at 80 or older. Overall, 21,777 people (6.81%) drink alcohol.
+   The raw heart disease rate is lower among drinkers (5.24%) than
+   non-drinkers (8.80%), but that does not mean drinking protects
+   anyone: drinkers in this data are younger on average, and heart
+   disease rises so sharply with age that age explains the difference.
+   I am not claiming a causal effect either way.
+
+8. **Heart disease and smoking: smokers have about double the heart
+   disease rate.** 131,908 people (41.25%) smoke. Their heart disease
+   rate is 12.16%, against 6.03% for non-smokers. The dual axis chart
+   shows smoking counts peaking at 60 to 74 (about 15,000 to 15,500
+   per age group) while heart disease cases keep rising with age.
+   Again, this is an association in survey data, not proof that
+   smoking alone caused it.
+
+9. **Most common disease: Asthma, 42,872 people (13.41%).** Then
+   Diabetes, 40,802 (12.76%), Skin cancer, 29,819 (9.32%), Heart
+   disease, 27,373 (8.56%), Stroke, 12,069 (3.77%), and Kidney
+   disease, 11,779 (3.68%). Diabetes counts strict "Yes" only. There
+   are also 6,781 people with borderline diabetes and 2,559 who had
+   diabetes during pregnancy, counted separately and not in the
+   40,802.
+
+10. **Diseases by gender: heart disease is mostly men, asthma and
+    stroke are mostly women.** Heart disease: 16,139 Male (58.96%)
+    vs 11,234 Female. Stroke: 6,427 Female (53.25%) vs 5,642 Male.
+    Asthma: 26,261 Female (61.25%) vs 16,611 Male, the biggest gender
+    split of any disease. Diabetes is almost even: 20,496 Male vs
+    20,306 Female. Kidney disease: 6,454 Female (54.79%) vs 5,325
+    Male. Skin cancer is almost even: 15,023 Female vs 14,796 Male.
+
+## Files
+
+- `analysis.py` — the full reproducible script
+- `results/` — one CSV per question, `q01` to `q10`
+- `charts/` — one PNG per question, plus `dashboard_overview.png`,
+  which puts Q1, Q5, Q7 and Q9 together on one page
+
+Author: Krisha Parikh, Toronto Metropolitan University,
+BComm Economics and Management Science
