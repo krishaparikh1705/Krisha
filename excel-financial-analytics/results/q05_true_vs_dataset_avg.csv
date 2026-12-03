@@ -1,0 +1,19 @@
+job_title,experience_level,mean_salary,true_avg_salary,difference,difference_pct,vs_overall_median,n
+AI Engineer,Entry,115898.83,115000,898.83,0.78,Over median,601
+AI Engineer,Mid,140350.09,165000,-24649.91,-14.94,Over median,569
+AI Engineer,Senior,164807.97,170000,-5192.03,-3.05,Over median,572
+Business Analyst,Entry,75398.12,95000,-19601.88,-20.63,Under median,578
+Business Analyst,Mid,101262.68,142000,-40737.32,-28.69,Under median,551
+Business Analyst,Senior,125520.91,185000,-59479.09,-32.15,Over median,644
+Data Analyst,Entry,75312.34,58000,17312.34,29.85,Under median,582
+Data Analyst,Mid,98488.81,105000,-6511.19,-6.2,Under median,576
+Data Analyst,Senior,124884.58,135000,-10115.42,-7.49,Over median,553
+Data Engineer,Entry,75095.64,56000,19095.64,34.1,Under median,583
+Data Engineer,Mid,100591.66,112000,-11408.34,-10.19,Under median,556
+Data Engineer,Senior,125523.39,145000,-19476.61,-13.43,Over median,537
+Data Scientist,Entry,74940.84,92000,-17059.16,-18.54,Under median,566
+Data Scientist,Mid,99121.19,90000,9121.19,10.13,Under median,572
+Data Scientist,Senior,124925.71,175000,-50074.29,-28.61,Over median,565
+Machine Learning Engineer,Entry,115637.54,98000,17637.54,18.0,Over median,603
+Machine Learning Engineer,Mid,140417.0,155000,-14583.0,-9.41,Over median,588
+Machine Learning Engineer,Senior,165378.51,195000,-29621.49,-15.19,Over median,549

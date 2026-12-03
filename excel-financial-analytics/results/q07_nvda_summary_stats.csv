@@ -1,0 +1,16 @@
+statistic,value
+Total trading days,5996
+Returns computed,5995
+Mean daily return,0.001735
+Annualised mean return (x252),0.437333
+CAGR (first to last Adj Close),0.28932
+Standard deviation of daily returns (STDEV.S),0.038244
+Variance of daily returns (VAR.S),0.001463
+Annualised volatility (std x sqrt(252)),0.607112
+Min daily return,-0.352335
+Date of min daily return,2004-08-06
+Max daily return,0.424146
+Date of max daily return,2000-03-07
+First Adj Close,0.3765
+Last Adj Close,159.1
+Max Close,333.76

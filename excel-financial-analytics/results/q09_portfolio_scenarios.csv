@@ -1,0 +1,11 @@
+nvda_weight_pct,expected_portfolio_return_pct,expected_portfolio_return_cagr_based_pct,portfolio_annualised_volatility_pct
+10,4.37,2.89,6.07
+20,8.75,5.79,12.14
+30,13.12,8.68,18.21
+40,17.49,11.57,24.28
+50,21.87,14.47,30.36
+60,26.24,17.36,36.43
+70,30.61,20.25,42.5
+80,34.99,23.15,48.57
+90,39.36,26.04,54.64
+100,43.73,28.93,60.71

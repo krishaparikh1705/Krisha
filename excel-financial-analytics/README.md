@@ -1,0 +1,150 @@
+# Excel Financial Analytics Challenge — AI Job Market, NVIDIA & Bond Pricing
+
+A Python reproduction of the TMU TRSM Bootcamps "Excel Financial Management:
+Financial Analytics" challenge, built for my portfolio. The challenge has
+three parts: an AI job market salary analysis, an NVIDIA stock analysis, and
+a bond pricing and duration model. I reproduced the analysis in Python
+(pandas) from the same datasets and built the charts in matplotlib, in the
+same style as my other challenge work.
+
+**Honest note:** this is a portfolio showcase of the analysis, not my Excel
+submission. The graded Excel challenge is my own work in Excel, and I am not
+claiming a pass or a badge here. The Excel techniques the challenge teaches
+(XLOOKUP, AVERAGEIFS, Data Validation, PivotTables and Pivot Charts, Slicers,
+What-If Analysis with Data Tables) are the methods this analysis follows.
+
+## The datasets
+
+- **AI Job Market Trends 2026** — 10,345 postings, 6 job titles (AI Engineer,
+  Machine Learning Engineer, Business Analyst, Data Scientist, Data Engineer,
+  Data Analyst) and 3 experience levels (Entry, Mid, Senior). Columns include
+  salary, years of experience, company size and industry, remote type,
+  education level, skill flags (Python, SQL, ML, deep learning, cloud),
+  hiring urgency and job openings. No missing values.
+- **NVIDIA Corporation** — 5,996 trading days, 22 January 1999 to
+  16 November 2022. Date, High, Low, Open, Close, Volume and Adj Close.
+  The Daily Return column was blank in the template; I calculated it.
+- **Cash Flow (bond model)** — inputs pre-filled in the template: face value
+  $1,000, coupon rate 5%, yield to maturity 6%, 10 years to maturity.
+  Coupon frequency was left blank in the template (see the assumption below).
+
+## What I found
+
+### A. AI Job Market
+
+- **Average salary overall: $113,438** (median $113,082), ranging from
+  $45,083 to $204,143. Total salary across all postings: $1,173,518,461.
+- **AI and ML engineers earn far more than the other four roles.**
+  AI Engineer averages $139,945 and Machine Learning Engineer $139,705,
+  while Business Analyst ($101,642), Data Engineer ($99,711), Data Scientist
+  ($99,646) and Data Analyst ($99,136) all sit near $100,000.
+- **The level premium is steepest at the top.** Entry averages about
+  $75,000 for the four non-engineering roles but about $115,600–$115,900
+  for AI and ML engineers. Senior AI Engineer averages $164,808 and Senior
+  ML Engineer $165,379, against about $125,000 for Senior Business Analyst,
+  Data Analyst, Data Engineer and Data Scientist.
+- **Postings are spread almost evenly:** Business Analyst 1,773, AI Engineer
+  1,742, ML Engineer 1,740, Data Analyst 1,711, Data Scientist 1,703,
+  Data Engineer 1,676.
+- **Average years of experience is almost flat by title** (6.81 to 7.06
+  years), and it barely differs by level either — Entry averages 6.95 years,
+  Mid 6.90, Senior 7.00. Years of experience is effectively unrelated to
+  role or level in this dataset (see the quirks below).
+- **The "True Average Salary per Role" reference sheet does not match the
+  dataset.** In 12 of the 18 role-by-level cells the reference average is
+  higher than the dataset average. The biggest gaps: Business Analyst Senior
+  (reference $185,000 vs dataset $125,521, 32.15% below), Business Analyst Mid
+  ($142,000 vs $101,263, 28.69% below) and Data Scientist Senior ($175,000
+  vs $124,926, 28.61% below). The closest matches are AI Engineer Entry
+  ($115,000 vs $115,899, 0.78% above) and AI Engineer Senior ($170,000 vs
+  $164,808, 3.05% below). The reference values look like external benchmarks,
+  not the dataset's own averages — so I reported the comparison rather than
+  treating the reference sheet as the answer.
+- **Against the overall median salary of $113,082:** every Entry average is
+  under the median except AI and ML Engineer Entry; every Senior average is
+  over it; Mid is over only for AI and ML Engineer.
+
+### B. NVIDIA
+
+- **5,996 trading days, 5,995 daily returns**, calculated from Adj Close
+  (split-adjusted). Mean daily return 0.1735%, standard deviation 3.8244%
+  (STDEV.S), variance 0.1463% (VAR.S).
+- **Annualised mean return 43.73%** (mean daily return x 252 trading days);
+  annualised volatility 60.71% (daily standard deviation x the square root
+  of 252). The compound annual growth rate from the first to the last
+  Adj Close ($0.38 to $159.10) is 28.93% — lower than the 43.73%
+  arithmetic annualised mean, which is expected: the arithmetic mean is
+  pulled up by the very large early moves.
+- **Worst day: -35.23% on 6 August 2004. Best day: +42.41% on 7 March 2000.**
+  Both are real price moves in the raw data (Close fell and rose with
+  Adj Close), not split-adjustment artefacts.
+- **Wild years:** 2001 up 346.93%, 2002 down 82.90%, 2016 up 232.92%,
+  2021 up 124.48%, 2022 down 47.14% (to 16 November).
+- **Portfolio scenarios** (expected return = NVDA weight x the annualised
+  mean NVDA return, risk-free rate assumed 0 because the challenge gives no
+  cash rate): 10% weight gives 4.37%, 50% gives 21.87%, 100% gives 43.73%.
+  The CAGR-based figures are shown alongside as a cross-check (10% gives
+  2.89%, 100% gives 28.93%). Volatility scales with the weight too:
+  6.07% at a 10% weight, 60.71% at 100%.
+
+### C. Bond Pricing & Duration
+
+- **Assumption: coupon frequency is SEMI-ANNUAL (2 payments a year).** The
+  template left it blank; semi-annual is the market standard and is labelled
+  everywhere it matters.
+- **Coupon payment $25.00 per period, 20 periods, periodic YTM 3.00%.**
+- **Bond price $925.61 (92.56% of face value).** The coupon (5%) is below
+  the yield (6%), so the bond trades at a discount. I verified the price two
+  ways: summing the present value of all 20 cash flows, and the closed-form
+  annuity plus discounted principal — both give $925.61 exactly.
+- **Accrued interest $13.70**, using the template's own formula
+  (coupon payment x frequency / 365 x days since the current date, with the
+  template's current date set to 100 days ago). Note the template's formula
+  uses coupon frequency where a days-in-period count would normally sit —
+  I followed the template and flagged it rather than rewriting it.
+- **Total interest over the life of the bond $500.00** (20 coupon payments
+  of $25). Total cash to the investor is $1,500 (coupons plus the $1,000
+  principal), a $574.39 gain over the $925.61 price.
+- **Sensitivity table (coupon 2% to 8% x YTM 3% to 9%):** a higher yield
+  always means a lower price, and wherever the coupon equals the yield the
+  bond prices exactly at par ($1,000) — the whole diagonal checks out.
+  At the extremes, a 2% coupon with a 9% yield is worth $544.72, while an
+  8% coupon with a 3% yield is worth $1,429.22.
+
+## Data quirks (reported honestly)
+
+- **The reference averages are not the dataset averages** (see part A
+  above). Twelve of eighteen cells differ by more than 5%, five by more
+  than 25%.
+- **Years of experience does not track experience level.** 1,110 Senior
+  postings list under 5 years of experience and 1,378 Entry postings list
+  over 8 years. The dataset is synthetic; years and level were generated
+  almost independently.
+- **The dataset is titled 2026 but its postings run from 2020 to 2026**
+  (about 1,450–1,500 postings per year).
+- **Job openings average exactly 5.0 per posting** (51,767 in total) —
+  another sign the data is synthetic.
+- **The NVIDIA Daily Return column was entirely blank** in the template
+  (0 of 5,996 filled), and Adj Close differs from Close on the early rows
+  (split adjustments), which is why returns use Adj Close.
+- **The bond template's accrued-interest formula** uses coupon frequency
+  over 365 days rather than the usual days-in-period count; I followed it
+  and reported the result ($13.70) with the formula stated.
+
+## Files
+
+- `analysis.py` — the full analysis (pandas). Run it with `python3 analysis.py`.
+- `charts.py` — all charts (matplotlib), reading only the result CSVs.
+- `results/` — one CSV per question (q01 to q12, plus the daily return
+  series q07b).
+- `charts/` — the chart PNGs (local only; binary files are not pushed to
+  GitHub — see the portfolio card for the gallery images).
+
+## How to reproduce
+
+```bash
+python3 analysis.py   # writes results/
+python3 charts.py     # writes charts/
+```
+
+Source workbook: `Financial_Analytics_Challenge_v1.xlsx` (TMU TRSM Bootcamps).

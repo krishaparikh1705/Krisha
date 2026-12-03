@@ -1,0 +1,15 @@
+item,value
+Face value ($),1000.0
+Coupon rate (annual),0.05
+Yield to maturity (annual),0.06
+Years to maturity,10.0
+Coupon frequency per year (ASSUMED semi-annual),2.0
+Coupon payment per period ($),25.0
+Total number of periods,20.0
+Periodic YTM (per period),0.03
+Bond price ($) — present value,925.61
+Price as % of face value,92.56
+"Accrued interest ($) — template formula, 100 days",13.7
+Total interest over life — coupon payments ($),500.0
+Total cash to investor — coupons + principal ($),1500.0
+Gain over price ($),574.39
