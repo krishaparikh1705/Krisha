@@ -351,6 +351,10 @@ fig.savefig(CHARTS / "dashboard_overview.png", dpi=200, facecolor=BG)
 plt.close(fig)
 
 # ---------------------------------------------------------------- README
+_dup_counts = housing["id"].value_counts()
+_n_dup_ids = int((_dup_counts > 1).sum())
+_n_dup_twice = int((_dup_counts == 2).sum())
+_n_dup_thrice = int((_dup_counts == 3).sum())
 readme = f"""# Housing Dashboard: Power BI Challenge 4
 
 I built a dashboard on a housing dataset, looking at how many bedrooms
@@ -449,8 +453,9 @@ misleading.
 - Years built: 2000 to 2021. Years renovated: 0 (never renovated,
   {int((housing['yr_renovated'] == 0).sum()):,} properties) up to 2021.
   Every renovated property has a renovation year after its build year.
-- 177 property ids appear more than once in the file
-  ({housing['id'].nunique():,} unique ids across {total:,} rows).
+- {_n_dup_ids} property ids appear more than once in the file
+  ({_n_dup_twice} twice, {_n_dup_thrice} three times), i.e. {total - housing['id'].nunique():,}
+  extra rows beyond the {housing['id'].nunique():,} unique ids across {total:,} rows).
 
 ## How this was made
 
@@ -459,6 +464,18 @@ questions in Python with pandas and made the charts with matplotlib from
 the same data. There is no Tableau or Power BI workbook file, and I am
 not claiming there is one. The dashboard_overview.png in charts/ is the
 full dashboard on one page.
+
+## How to reproduce
+
+```bash
+python3 transform_and_analysis.py   # regenerates housing_data_cleaned.csv, results/, charts/ and this README
+```
+
+It expects the source workbook at `~/workspace/user/files/Copy_of_Housing_dataset.xlsx`
+(sheet `kc_house_data`).
+
+Author: Krisha Parikh, Toronto Metropolitan University,
+BComm Economics and Management Science
 """
 (BASE / "README.md").write_text(readme)
 

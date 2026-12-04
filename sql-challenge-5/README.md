@@ -78,3 +78,16 @@ understate every region's sales.
 8. **Subcategory that sells the most:** Chairs, $276,755.00
 9. **Total orders by year:** 2019: 969, 2020: 1,038, 2021: 1,315, 2022: 607
 10. **Top 10 Furniture customers (by Furniture sales):** #1 is Joe Elijah (JE-15715), Colorado, $5,671.00 — full top 10 in `results/q10_top10_furniture_customers.csv`
+
+## How to reproduce
+
+```bash
+python3 load_data.py   # builds challenge5.db from data/Customers.csv, data/Orders.csv, data/Sales.csv (not included)
+```
+
+Then run the ten queries in `challenge5.sql` against `challenge5.db`
+(the CREATE TABLE statements at the top are already applied by the
+loader). The query outputs are in `results/`, one CSV per query.
+
+Author: Krisha Parikh, Toronto Metropolitan University,
+BComm Economics and Management Science

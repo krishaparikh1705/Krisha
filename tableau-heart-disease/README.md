@@ -54,7 +54,7 @@ to reproduce every result CSV and chart. It expects the source CSV
    White Female, 8,812. Yes, there is a clear difference between men
    and women: men have a higher heart disease rate than women in every
    race. The gap is smallest for Black people (7.94% Male vs 7.26%
-   Female, 0.68 points) and biggest for White people (11.63% Male vs
+   Female, 0.69 points) and biggest for White people (11.63% Male vs
    6.91% Female, 4.72 points). By rate, the highest group is American
    Indian/Alaskan Native Male, 11.65%, just ahead of White Male, 11.63%.
    Asian Female has the lowest rate, 2.24%.
@@ -64,7 +64,7 @@ to reproduce every result CSV and chart. It expects the source CSV
    70 to 74 Male, 3,037 cases (11.09% of all heart disease). The age
    group with the most cases overall is 80 or older, 5,449 cases
    (2,628 Female and 2,821 Male). Men are the majority of cases in
-   every age group from 45 to 49 upward, about 57% to 64% of cases.
+   every age group from 45 to 49 upward, about 52% to 64% of cases.
    Two younger groups are exactly even, which I checked in the raw
    data: 35 to 39 has 148 Female and 148 Male, and 40 to 44 has
    243 Female and 243 Male.
@@ -92,7 +92,7 @@ to reproduce every result CSV and chart. It expects the source CSV
 8. **Heart disease and smoking: smokers have about double the heart
    disease rate.** 131,908 people (41.25%) smoke. Their heart disease
    rate is 12.16%, against 6.03% for non-smokers. The dual axis chart
-   shows smoking counts peaking at 60 to 74 (about 15,000 to 15,500
+   shows smoking counts peaking at 60 to 74 (about 14,900 to 15,600
    per age group) while heart disease cases keep rising with age.
    Again, this is an association in survey data, not proof that
    smoking alone caused it.
@@ -119,6 +119,13 @@ to reproduce every result CSV and chart. It expects the source CSV
 - `results/` — one CSV per question, `q01` to `q10`
 - `charts/` — one PNG per question, plus `dashboard_overview.png`,
   which puts Q1, Q5, Q7 and Q9 together on one page
+
+## How to reproduce
+
+```bash
+python3 analysis.py        # writes results/ and charts/
+python3 restyle_charts.py  # applies the shared dashboard styling to the charts
+```
 
 Author: Krisha Parikh, Toronto Metropolitan University,
 BComm Economics and Management Science

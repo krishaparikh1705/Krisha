@@ -96,8 +96,9 @@ misleading.
 - Years built: 2000 to 2021. Years renovated: 0 (never renovated,
   11,253 properties) up to 2021.
   Every renovated property has a renovation year after its build year.
-- 177 property ids appear more than once in the file
-  (21,436 unique ids across 21,613 rows).
+- 176 property ids appear more than once in the file
+  (175 twice, 1 three times), i.e. 177
+  extra rows beyond the 21,436 unique ids across 21,613 rows).
 
 ## How this was made
 
@@ -106,3 +107,15 @@ questions in Python with pandas and made the charts with matplotlib from
 the same data. There is no Tableau or Power BI workbook file, and I am
 not claiming there is one. The dashboard_overview.png in charts/ is the
 full dashboard on one page.
+
+## How to reproduce
+
+```bash
+python3 transform_and_analysis.py   # regenerates housing_data_cleaned.csv, results/, charts/ and this README
+```
+
+It expects the source workbook at `~/workspace/user/files/Copy_of_Housing_dataset.xlsx`
+(sheet `kc_house_data`).
+
+Author: Krisha Parikh, Toronto Metropolitan University,
+BComm Economics and Management Science

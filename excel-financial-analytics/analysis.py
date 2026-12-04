@@ -23,10 +23,13 @@ Assumptions (stated everywhere they matter):
   - NVIDIA daily returns use ADJUSTED CLOSE (split-adjusted), the standard
     for return calculations. Close is unadjusted and would misstate returns
     around splits.
-  - Portfolio expected return = weight x annualised mean daily return of
-    NVDA, annualised with 252 trading days, risk-free rate assumed 0 because
-    the challenge gives no cash rate. The CAGR-based figure is shown as a
-    cross-check in the README, not in the scenario table.
+  - Portfolio expected return uses the two-asset formula
+    E[Rp] = (1-w) x Rf + w x annualised mean daily return of NVDA,
+    annualised with 252 trading days. The risk-free rate Rf = 4.5% is read
+    from the template itself (NVIDIA sheet, cell K15 "Risk-Free Rate");
+    the template also gives a Market Return (Rm) of 10% in K25. The
+    CAGR-based figure is shown as a cross-check in the README, not in the
+    scenario table.
   - Bond coupon frequency: the template left it blank. SEMI-ANNUAL
     (2 payments per year, the market standard) is used and labelled.
   - Accrued interest follows the template's own formula:
@@ -35,6 +38,7 @@ Assumptions (stated everywhere they matter):
 """
 
 import numpy as np
+import openpyxl
 import pandas as pd
 from pathlib import Path
 
@@ -60,7 +64,7 @@ print(f"job titles: {df['job_title'].nunique()} | experience levels: {df['experi
 print(f"salary range: {money(df['salary'].min())} to {money(df['salary'].max())}")
 print(f"overall mean salary: {money(df['salary'].mean())} | median: {money(df['salary'].median())}")
 print(f"posting years in file: {sorted(df['job_posting_year'].unique())} (dataset is titled 2026)")
-print(f"total job openings listed: {int(df['job_openings'].sum()):,} (mean {df['job_openings'].mean():.1f} per posting)")
+print(f"total job openings listed: {int(df['job_openings'].sum()):,} (mean {df['job_openings'].mean():.4f} per posting)")
 
 # A1 — average salary by job title and experience level
 g = df.groupby(["job_title", "experience_level"])["salary"]
@@ -137,6 +141,15 @@ print("B. NVIDIA CORPORATION")
 print("=" * 78)
 nv = pd.read_excel(SRC, sheet_name="NVIDIA Corporation", usecols="A:H")
 nv = nv.sort_values("Date").reset_index(drop=True)
+
+# Template inputs on the NVIDIA sheet (read, not assumed):
+# K15 "Risk-Free Rate" = 4.5%, K25 "Market Return (Rm)" = 10%.
+_nv_wb = openpyxl.load_workbook(SRC, data_only=True, read_only=True)
+_nv_sheet = _nv_wb["NVIDIA Corporation"]
+RF = float(_nv_sheet["K15"].value)
+RM = float(_nv_sheet["K25"].value)
+print(f"template risk-free rate Rf (K15): {RF:.2%} | market return Rm (K25): {RM:.2%}")
+assert abs(RF - 0.045) < 1e-9 and abs(RM - 0.10) < 1e-9, "template Rf/Rm values changed"
 print(f"trading days: {len(nv):,} | {nv['Date'].min().date()} to {nv['Date'].max().date()}")
 print(f"Daily Return column in template: {int(nv['Daily Return'].notna().sum())} of {len(nv)} filled (blank)")
 print(f"Adj Close == Close on all rows? {(nv['Adj Close'] == nv['Close']).all()} "
@@ -151,10 +164,15 @@ var_daily = ret.var(ddof=1)          # VAR.S
 ann_mean = mean_daily * 252
 ann_vol = std_daily * np.sqrt(252)
 cagr = (nv["Adj Close"].iloc[-1] / nv["Adj Close"].iloc[0]) ** (252 / len(nv)) - 1
+# Calendar CAGR: same first-to-last move, but over the actual calendar span
+# (22 Jan 1999 to 16 Nov 2022), not a 252-trading-day exponent.
+_cal_years = (nv["Date"].iloc[-1] - nv["Date"].iloc[0]).days / 365.25
+cagr_calendar = (nv["Adj Close"].iloc[-1] / nv["Adj Close"].iloc[0]) ** (1 / _cal_years) - 1
 print(f"total trading days: {len(nv):,} | returns computed: {n_ret:,}")
 print(f"mean daily return: {mean_daily:.6f} ({mean_daily*100:.4f}%)")
 print(f"annualised mean return (x252): {ann_mean:.4f} ({ann_mean*100:.2f}%)")
-print(f"CAGR first-to-last Adj Close: {cagr:.4f} ({cagr*100:.2f}%)")
+print(f"CAGR first-to-last Adj Close (252-day exponent): {cagr:.4f} ({cagr*100:.2f}%)")
+print(f"calendar CAGR first-to-last Adj Close: {cagr_calendar:.4f} ({cagr_calendar*100:.2f}%)")
 print(f"std dev daily (STDEV.S): {std_daily:.6f} | variance (VAR.S): {var_daily:.6f}")
 print(f"annualised volatility (std x sqrt252): {ann_vol:.4f} ({ann_vol*100:.2f}%)")
 print(f"min daily return: {ret.min():.4f} on {nv.loc[ret.idxmin(), 'Date'].date()}")
@@ -171,7 +189,8 @@ for d in [ret.idxmin(), ret.idxmax()]:
 
 b1 = pd.DataFrame({
     "statistic": ["Total trading days", "Returns computed", "Mean daily return",
-                  "Annualised mean return (x252)", "CAGR (first to last Adj Close)",
+                  "Annualised mean return (x252)", "CAGR (first to last Adj Close, 252-day exponent)",
+                  "Calendar CAGR (first to last Adj Close, actual calendar span)",
                   "Standard deviation of daily returns (STDEV.S)",
                   "Variance of daily returns (VAR.S)",
                   "Annualised volatility (std x sqrt(252))",
@@ -179,7 +198,7 @@ b1 = pd.DataFrame({
                   "Max daily return", "Date of max daily return",
                   "First Adj Close", "Last Adj Close", "Max Close"],
     "value": [len(nv), n_ret, round(mean_daily, 6), round(ann_mean, 6), round(cagr, 6),
-              round(std_daily, 6), round(var_daily, 6), round(ann_vol, 6),
+              round(cagr_calendar, 6), round(std_daily, 6), round(var_daily, 6), round(ann_vol, 6),
               round(ret.min(), 6), nv.loc[ret.idxmin(), "Date"].date().isoformat(),
               round(ret.max(), 6), nv.loc[ret.idxmax(), "Date"].date().isoformat(),
               round(nv["Adj Close"].iloc[0], 4), round(nv["Adj Close"].iloc[-1], 4),
@@ -193,29 +212,35 @@ assert abs(np.var(ret, ddof=1) - var_daily) < 1e-15
 assert abs(((ret - mean_daily) ** 2).sum() / (n_ret - 1) - var_daily) < 1e-15
 print("Verified: std/var match numpy and a manual sum-of-squares computation.")
 
-# Yearly breakdown
+# Yearly breakdown. annual_return_pct is the CALENDAR-year return: the last
+# Adj Close of the year vs the last Adj Close of the previous year. 1999
+# has no calendar-year return — the data starts 22 Jan 1999, a partial year.
 nv["year"] = nv["Date"].dt.year
 yearly = nv.groupby("year").agg(year_end_adj_close=("Adj Close", "last"),
                                 year_start_adj_close=("Adj Close", "first"),
                                 trading_days=("Adj Close", "size"),
                                 mean_daily_return=("daily_return", "mean"),
                                 std_daily_return=("daily_return", "std")).reset_index()
-yearly["annual_return_pct"] = (yearly["year_end_adj_close"] / yearly["year_start_adj_close"] - 1) * 100
+yearly["annual_return_pct"] = (yearly["year_end_adj_close"] / yearly["year_end_adj_close"].shift(1) - 1) * 100
 yearly = yearly.round(4)
 yearly.to_csv(RES / "q08_nvda_yearly.csv", index=False)
 print("\nYearly NVDA (annual return %):")
 print(yearly[["year", "trading_days", "annual_return_pct"]].to_string(index=False))
 
-# Portfolio scenario table: E[Rp] = w x annualised mean NVDA return (risk-free 0)
+# Portfolio scenario table: two-asset formula E[Rp] = (1-w)*Rf + w*ann_mean,
+# with Rf = 4.5% read from the template (NVIDIA sheet K15). The template's
+# own scenario weights are 10/25/50/75/100; the table here uses 10% steps.
 weights = np.arange(0.10, 1.0001, 0.10)
 b3 = pd.DataFrame({
     "nvda_weight_pct": (weights * 100).round(0).astype(int),
-    "expected_portfolio_return_pct": (weights * ann_mean * 100).round(2),
+    "risk_free_rate_pct": (RF * 100),
+    "expected_portfolio_return_pct": (((1 - weights) * RF + weights * ann_mean) * 100).round(2),
     "expected_portfolio_return_cagr_based_pct": (weights * cagr * 100).round(2),
     "portfolio_annualised_volatility_pct": (weights * ann_vol * 100).round(2),
 })
 b3.to_csv(RES / "q09_portfolio_scenarios.csv", index=False)
-print("\nPortfolio scenarios (expected return = weight x annualised mean NVDA return):")
+print("\nPortfolio scenarios (E[Rp] = (1-w)*Rf + w*annualised mean NVDA return, "
+      f"Rf = {RF:.2%} from template K15):")
 print(b3.to_string(index=False))
 
 # Save the full daily-return series for the charts / reproducibility

@@ -24,6 +24,9 @@ What-If Analysis with Data Tables) are the methods this analysis follows.
 - **NVIDIA Corporation** — 5,996 trading days, 22 January 1999 to
   16 November 2022. Date, High, Low, Open, Close, Volume and Adj Close.
   The Daily Return column was blank in the template; I calculated it.
+  The template's Portfolio Scenario Table also gives a Risk-Free Rate of
+  4.5% (cell K15) and a Market Return (Rm) of 10% (cell K25), which the
+  portfolio scenarios use.
 - **Cash Flow (bond model)** — inputs pre-filled in the template: face value
   $1,000, coupon rate 5%, yield to maturity 6%, 10 years to maturity.
   Coupon frequency was left blank in the template (see the assumption below).
@@ -51,15 +54,17 @@ What-If Analysis with Data Tables) are the methods this analysis follows.
   Mid 6.90, Senior 7.00. Years of experience is effectively unrelated to
   role or level in this dataset (see the quirks below).
 - **The "True Average Salary per Role" reference sheet does not match the
-  dataset.** In 12 of the 18 role-by-level cells the reference average is
-  higher than the dataset average. The biggest gaps: Business Analyst Senior
-  (reference $185,000 vs dataset $125,521, 32.15% below), Business Analyst Mid
-  ($142,000 vs $101,263, 28.69% below) and Data Scientist Senior ($175,000
-  vs $124,926, 28.61% below). The closest matches are AI Engineer Entry
-  ($115,000 vs $115,899, 0.78% above) and AI Engineer Senior ($170,000 vs
-  $164,808, 3.05% below). The reference values look like external benchmarks,
-  not the dataset's own averages — so I reported the comparison rather than
-  treating the reference sheet as the answer.
+  dataset.** In 13 of the 18 role-by-level cells the reference average is
+  higher than the dataset average. The biggest gaps where the reference is
+  higher: Business Analyst Senior (reference $185,000 vs dataset $125,521,
+  32.15% below), Business Analyst Mid ($142,000 vs $101,263, 28.69% below)
+  and Data Scientist Senior ($175,000 vs $124,926, 28.61% below). By
+  absolute gap, the largest are Data Engineer Entry (dataset 34.10% above
+  the reference) and Data Analyst Entry (29.85% above). The closest matches
+  are AI Engineer Entry ($115,000 vs $115,899, 0.78% above) and AI Engineer
+  Senior ($170,000 vs $164,808, 3.05% below). The reference values look like
+  external benchmarks, not the dataset's own averages — so I reported the
+  comparison rather than treating the reference sheet as the answer.
 - **Against the overall median salary of $113,082:** every Entry average is
   under the median except AI and ML Engineer Entry; every Senior average is
   over it; Mid is over only for AI and ML Engineer.
@@ -72,18 +77,25 @@ What-If Analysis with Data Tables) are the methods this analysis follows.
 - **Annualised mean return 43.73%** (mean daily return x 252 trading days);
   annualised volatility 60.71% (daily standard deviation x the square root
   of 252). The compound annual growth rate from the first to the last
-  Adj Close ($0.38 to $159.10) is 28.93% — lower than the 43.73%
-  arithmetic annualised mean, which is expected: the arithmetic mean is
-  pulled up by the very large early moves.
+  Adj Close ($0.38 to $159.10) is 28.93% using a 252-trading-day exponent
+  (the calendar CAGR over the actual 22 Jan 1999 to 16 Nov 2022 span is
+  28.90%) — lower than the 43.73% arithmetic annualised mean, which is
+  expected: the arithmetic mean is pulled up by the very large early moves.
 - **Worst day: -35.23% on 6 August 2004. Best day: +42.41% on 7 March 2000.**
   Both are real price moves in the raw data (Close fell and rose with
   Adj Close), not split-adjustment artefacts.
-- **Wild years:** 2001 up 346.93%, 2002 down 82.90%, 2016 up 232.92%,
-  2021 up 124.48%, 2022 down 47.14% (to 16 November).
-- **Portfolio scenarios** (expected return = NVDA weight x the annualised
-  mean NVDA return, risk-free rate assumed 0 because the challenge gives no
-  cash rate): 10% weight gives 4.37%, 50% gives 21.87%, 100% gives 43.73%.
-  The CAGR-based figures are shown alongside as a cross-check (10% gives
+- **Wild years (calendar-year returns, last close of the year vs last close
+  of the previous year):** 2001 up 308.35%, 2002 down 82.80%, 2016 up
+  226.96%, 2021 up 125.48%, 2022 down 45.87% (to 16 November). 1999 is a
+  partial year — the data starts on 22 January — so it has no calendar-year
+  return.
+- **Portfolio scenarios** (expected return = (1 - NVDA weight) x the 4.5%
+  risk-free rate + NVDA weight x the annualised mean NVDA return; the 4.5%
+  is the template's own Risk-Free Rate, NVIDIA sheet cell K15, and the
+  template also gives a Market Return of 10% in K25): 10% weight gives
+  8.42%, 50% gives 24.12%, 100% gives 43.73%. The template's own scenario
+  weights are 10/25/50/75/100; the table here uses 10% steps. The
+  CAGR-based figures are shown alongside as a cross-check (10% gives
   2.89%, 100% gives 28.93%). Volatility scales with the weight too:
   6.07% at a 10% weight, 60.71% at 100%.
 
@@ -114,7 +126,7 @@ What-If Analysis with Data Tables) are the methods this analysis follows.
 ## Data quirks (reported honestly)
 
 - **The reference averages are not the dataset averages** (see part A
-  above). Twelve of eighteen cells differ by more than 5%, five by more
+  above). Sixteen of eighteen cells differ by more than 5%, five by more
   than 25%.
 - **Years of experience does not track experience level.** 1,110 Senior
   postings list under 5 years of experience and 1,378 Entry postings list
@@ -122,7 +134,7 @@ What-If Analysis with Data Tables) are the methods this analysis follows.
   almost independently.
 - **The dataset is titled 2026 but its postings run from 2020 to 2026**
   (about 1,450–1,500 postings per year).
-- **Job openings average exactly 5.0 per posting** (51,767 in total) —
+- **Job openings average 5.0 (5.004) per posting** (51,767 in total) —
   another sign the data is synthetic.
 - **The NVIDIA Daily Return column was entirely blank** in the template
   (0 of 5,996 filled), and Adj Close differs from Close on the early rows

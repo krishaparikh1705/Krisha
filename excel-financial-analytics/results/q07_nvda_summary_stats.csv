@@ -3,7 +3,8 @@ Total trading days,5996
 Returns computed,5995
 Mean daily return,0.001735
 Annualised mean return (x252),0.437333
-CAGR (first to last Adj Close),0.28932
+"CAGR (first to last Adj Close, 252-day exponent)",0.28932
+"Calendar CAGR (first to last Adj Close, actual calendar span)",0.289005
 Standard deviation of daily returns (STDEV.S),0.038244
 Variance of daily returns (VAR.S),0.001463
 Annualised volatility (std x sqrt(252)),0.607112
