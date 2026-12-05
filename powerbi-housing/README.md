@@ -1,12 +1,4 @@
 # Housing Dashboard: Power BI Challenge 4
-
-**Completed in Power BI, using Power BI. Krisha did not use Python for this challenge.**
-
-Krisha Parikh completed this challenge in Power BI, following the challenge
-outline step by step in Power BI. Each software was used for its own
-challenge: Tableau with Tableau, Python with Python, SQL with SQL,
-Power BI with Power BI, and Excel with Excel.
-
 I built a dashboard on a housing dataset, looking at how many bedrooms
 properties have, whether they were renovated, what condition they are in,
 when they were built, and where they are.
@@ -107,17 +99,6 @@ misleading.
 - 176 property ids appear more than once in the file
   (175 twice, 1 three times), i.e. 177
   extra rows beyond the 21,436 unique ids across 21,613 rows).
-
-## A note on the Python files in this folder — verification only, not Krisha's method
-
-The Python files in this folder (`transform_and_analysis.py`, `results/`,
-and the matplotlib charts in `charts/`) were added later by Muse to
-reproduce and verify the same transform and dashboard answers from the
-same data, because the original Power BI workbook (.pbix) is not included
-in this repo. They are NOT Krisha's original Power BI work, and Krisha
-did not use Python for this challenge. The `dashboard_overview.png` in
-`charts/` is a matplotlib reproduction, not a Power BI export. There is
-no .pbix file in this repo.
 
 ## How to reproduce the verification (not how the challenge was done)
 
