@@ -1,12 +1,4 @@
 # Heart Disease Dashboard: Tableau Challenge 5
-
-**Completed in Tableau, using Tableau. Krisha did not use Python for this challenge.**
-
-Krisha Parikh completed this challenge in Tableau, after finishing Tableau
-Bootcamp Levels 1 to 4. Each software was used for its own challenge:
-Tableau with Tableau, Python with Python, SQL with SQL, Power BI with
-Power BI, and Excel with Excel.
-
 I built a dashboard on heart disease risk using CDC data, looking at background
 risk factors like age, gender and race, and behavioural factors like tobacco
 use, alcohol drinking and physical inactivity. I answered the 10 questions
