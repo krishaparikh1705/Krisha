@@ -1,5 +1,12 @@
 # Housing Dashboard: Power BI Challenge 4
 
+**Completed in Power BI, using Power BI. Krisha did not use Python for this challenge.**
+
+Krisha Parikh completed this challenge in Power BI, following the challenge
+outline step by step in Power BI. Each software was used for its own
+challenge: Tableau with Tableau, Python with Python, SQL with SQL,
+Power BI with Power BI, and Excel with Excel.
+
 I built a dashboard on a housing dataset, looking at how many bedrooms
 properties have, whether they were renovated, what condition they are in,
 when they were built, and where they are.
@@ -13,7 +20,7 @@ One thing to know: the years built run 2000 to 2021, not 1900 to 2015 like
 the classic King County dataset, so this is a filtered or updated version
 of that data, not the original.
 
-## How I transformed it
+## How I transformed it (in Power BI)
 
 I followed the challenge outline step by step:
 
@@ -29,9 +36,10 @@ I followed the challenge outline step by step:
    yr_built is more than 0, otherwise "not renovated". A yr_renovated
    of 0 means the property was never renovated.
 
-The cleaned table is housing_data_cleaned.csv. The script that does all
-of this is transform_and_analysis.py, so anyone can rerun it and get the
-same numbers.
+The cleaned table is Housing_data after these steps. The verification
+script in this folder reproduces the same cleaned table as
+housing_data_cleaned.csv (see the note below), so anyone can check the
+numbers.
 
 ## An honest flag: the "Bad" condition
 
@@ -100,15 +108,18 @@ misleading.
   (175 twice, 1 three times), i.e. 177
   extra rows beyond the 21,436 unique ids across 21,613 rows).
 
-## How this was made
+## A note on the Python files in this folder — verification only, not Krisha's method
 
-This is a Python reproduction of the Power BI challenge. I answered the
-questions in Python with pandas and made the charts with matplotlib from
-the same data. There is no Tableau or Power BI workbook file, and I am
-not claiming there is one. The dashboard_overview.png in charts/ is the
-full dashboard on one page.
+The Python files in this folder (`transform_and_analysis.py`, `results/`,
+and the matplotlib charts in `charts/`) were added later by Muse to
+reproduce and verify the same transform and dashboard answers from the
+same data, because the original Power BI workbook (.pbix) is not included
+in this repo. They are NOT Krisha's original Power BI work, and Krisha
+did not use Python for this challenge. The `dashboard_overview.png` in
+`charts/` is a matplotlib reproduction, not a Power BI export. There is
+no .pbix file in this repo.
 
-## How to reproduce
+## How to reproduce the verification (not how the challenge was done)
 
 ```bash
 python3 transform_and_analysis.py   # regenerates housing_data_cleaned.csv, results/, charts/ and this README

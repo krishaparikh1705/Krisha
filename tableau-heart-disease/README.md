@@ -1,8 +1,18 @@
 # Heart Disease Dashboard: Tableau Challenge 5
 
+**Completed in Tableau, using Tableau. Krisha did not use Python for this challenge.**
+
+Krisha Parikh completed this challenge in Tableau, after finishing Tableau
+Bootcamp Levels 1 to 4. Each software was used for its own challenge:
+Tableau with Tableau, Python with Python, SQL with SQL, Power BI with
+Power BI, and Excel with Excel.
+
 I built a dashboard on heart disease risk using CDC data, looking at background
 risk factors like age, gender and race, and behavioural factors like tobacco
-use, alcohol drinking and physical inactivity.
+use, alcohol drinking and physical inactivity. I answered the 10 questions
+in the challenge outline in Tableau, using stacked bar charts, dual axis
+comparisons, and IF ELSE calculated fields (for example, a calculated field
+that sums all "Yes" respondents for alcohol drinking and for smoking).
 
 ## The data
 
@@ -22,15 +32,38 @@ biggest group (245,212 people), so White groups have the highest counts
 even when their rates are not the highest. That count versus rate
 difference matters in questions 3 and 4, and I give both numbers.
 
-## How I did it
+## How I did it (in Tableau)
 
-This is a Python reproduction of the Tableau challenge. I answered the
-questions in Python with pandas and made the charts with matplotlib from
-the same data, so the numbers are exact and reproducible. There is no
-.twb or .twbx Tableau workbook file here. Run `python3 analysis.py`
-to reproduce every result CSV and chart. It expects the source CSV
-(`Heart_2020_cleaned_0_hnff.csv`) next to the script or at
-`~/workspace/user/files/Heart_2020_cleaned_0_hnff.csv`.
+I worked through the outline in Tableau, using what Bootcamp Levels 1 to 4
+taught:
+
+- Q1: the proportion and count of people with coronary heart disease
+  (Bootcamp 1).
+- Q2: the age group with the highest BMI, using Tableau's AVG
+  (Bootcamp 1).
+- Q3 and Q4: charts by race group and gender, with proportions and counts,
+  for stroke and for heart disease.
+- Q5 and Q6: stacked bar charts with counts and percentages, by age group
+  and gender, for heart disease and for stroke.
+- Q7 and Q8: dual axis charts by age group, with an IF ELSE calculated
+  field summing all "Yes" respondents, for alcohol drinking and for
+  smoking (Bootcamp 2).
+- Q9 and Q10: the most common disease, and every disease in the dataset
+  with its occurrences by gender.
+
+The original Tableau workbook (.twbx) is not included in this repo, so the
+workbook file itself is not here to open.
+
+## A note on the Python files in this folder — verification only, not Krisha's method
+
+The Python files in this folder (`analysis.py`, `results/`, and the
+matplotlib charts in `charts/`) were added later by Muse to reproduce and
+verify the same 10 answers from the same CDC dataset, because the original
+Tableau workbook is not included in this repo. They are NOT Krisha's
+original Tableau work, and Krisha did not use Python for this challenge.
+The charts in `charts/` are matplotlib reproductions, not Tableau exports.
+The answers below are the challenge answers; the Python files exist only
+so anyone can check them exactly.
 
 ## Answers
 
@@ -65,8 +98,8 @@ to reproduce every result CSV and chart. It expects the source CSV
    group with the most cases overall is 80 or older, 5,449 cases
    (2,628 Female and 2,821 Male). Men are the majority of cases in
    every age group from 45 to 49 upward, about 52% to 64% of cases.
-   Two younger groups are exactly even, which I checked in the raw
-   data: 35 to 39 has 148 Female and 148 Male, and 40 to 44 has
+   Two younger groups are exactly even in the data: 35 to 39 has
+   148 Female and 148 Male, and 40 to 44 has
    243 Female and 243 Male.
 
 6. **Strokes by age and gender: the most cases are in the oldest
@@ -87,7 +120,7 @@ to reproduce every result CSV and chart. It expects the source CSV
    non-drinkers (8.80%), but that does not mean drinking protects
    anyone: drinkers in this data are younger on average, and heart
    disease rises so sharply with age that age explains the difference.
-   I am not claiming a causal effect either way.
+   That is not a claim of a causal effect either way.
 
 8. **Heart disease and smoking: smokers have about double the heart
    disease rate.** 131,908 people (41.25%) smoke. Their heart disease
@@ -115,17 +148,23 @@ to reproduce every result CSV and chart. It expects the source CSV
 
 ## Files
 
-- `analysis.py` — the full reproducible script
-- `results/` — one CSV per question, `q01` to `q10`
+- `analysis.py` — the verification script added later (see the note
+  above). It is not Krisha's Tableau work.
+- `results/` — one CSV per question, `q01` to `q10`, produced by the
+  verification script.
 - `charts/` — one PNG per question, plus `dashboard_overview.png`,
-  which puts Q1, Q5, Q7 and Q9 together on one page
+  which puts Q1, Q5, Q7 and Q9 together on one page. These are
+  matplotlib reproductions, not Tableau exports.
 
-## How to reproduce
+## How to reproduce the verification (not how the challenge was done)
 
 ```bash
 python3 analysis.py        # writes results/ and charts/
 python3 restyle_charts.py  # applies the shared dashboard styling to the charts
 ```
+
+It expects the source CSV (`Heart_2020_cleaned_0_hnff.csv`) next to the
+script or at `~/workspace/user/files/Heart_2020_cleaned_0_hnff.csv`.
 
 Author: Krisha Parikh, Toronto Metropolitan University,
 BComm Economics and Management Science
