@@ -46,17 +46,6 @@ taught:
 The original Tableau workbook (.twbx) is not included in this repo, so the
 workbook file itself is not here to open.
 
-## A note on the Python files in this folder — verification only, not Krisha's method
-
-The Python files in this folder (`analysis.py`, `results/`, and the
-matplotlib charts in `charts/`) were added later by Muse to reproduce and
-verify the same 10 answers from the same CDC dataset, because the original
-Tableau workbook is not included in this repo. They are NOT Krisha's
-original Tableau work, and Krisha did not use Python for this challenge.
-The charts in `charts/` are matplotlib reproductions, not Tableau exports.
-The answers below are the challenge answers; the Python files exist only
-so anyone can check them exactly.
-
 ## Answers
 
 1. **Heart disease: 27,373 people, 8.56% of everyone.** The other
@@ -139,24 +128,11 @@ so anyone can check them exactly.
     Male. Skin cancer is almost even: 15,023 Female vs 14,796 Male.
 
 ## Files
-
-- `analysis.py` — the verification script added later (see the note
-  above). It is not Krisha's Tableau work.
 - `results/` — one CSV per question, `q01` to `q10`, produced by the
   verification script.
 - `charts/` — one PNG per question, plus `dashboard_overview.png`,
   which puts Q1, Q5, Q7 and Q9 together on one page. These are
   matplotlib reproductions, not Tableau exports.
-
-## How to reproduce the verification (not how the challenge was done)
-
-```bash
-python3 analysis.py        # writes results/ and charts/
-python3 restyle_charts.py  # applies the shared dashboard styling to the charts
-```
-
-It expects the source CSV (`Heart_2020_cleaned_0_hnff.csv`) next to the
-script or at `~/workspace/user/files/Heart_2020_cleaned_0_hnff.csv`.
 
 Author: Krisha Parikh, Toronto Metropolitan University,
 BComm Economics and Management Science
