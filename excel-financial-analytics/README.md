@@ -1,17 +1,7 @@
 # Excel Financial Analytics Challenge — AI Job Market, NVIDIA & Bond Pricing
 
-A Python reproduction of the TMU TRSM Bootcamps "Excel Financial Management:
-Financial Analytics" challenge, built for my portfolio. The challenge has
-three parts: an AI job market salary analysis, an NVIDIA stock analysis, and
-a bond pricing and duration model. I reproduced the analysis in Python
-(pandas) from the same datasets and built the charts in matplotlib, in the
-same style as my other challenge work.
-
-**Honest note:** this is a portfolio showcase of the analysis, not my Excel
-submission. The graded Excel challenge is my own work in Excel, and I am not
-claiming a pass or a badge here. The Excel techniques the challenge teaches
-(XLOOKUP, AVERAGEIFS, Data Validation, PivotTables and Pivot Charts, Slicers,
-What-If Analysis with Data Tables) are the methods this analysis follows.
+The challenge has three parts: an AI job market salary analysis, an NVIDIA stock analysis, and
+a bond pricing and duration model. 
 
 ## The datasets
 
