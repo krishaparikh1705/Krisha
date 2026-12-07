@@ -5,8 +5,10 @@
 --
 -- HOW TO USE
 --   The tables below were created and loaded in SQLite (challenge5.db).
---   The CSV import was done with load_data.py (dates converted M/D/YYYY to
---   ISO YYYY-MM-DD, Discount "20.00%" stored as 20.0, files read as latin-1).
+--   The CSV import was done with load_data.sql (sqlite3 .import into
+--   staging tables, then SQL expressions convert dates M/D/YYYY to
+--   ISO YYYY-MM-DD and Discount "20.00%" to 20.0; files read as UTF-8
+--   after an iconv latin-1 to UTF-8 conversion — see load_data.sql).
 --
 -- IMPORTANT — FOREIGN KEY NOTE
 --   The foreign keys are declared exactly as the instructions ask, but

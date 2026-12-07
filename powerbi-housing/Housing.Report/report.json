@@ -1,0 +1,125 @@
+{
+  "id": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "SharedResources",
+        "type": 2,
+        "items": [
+          {
+            "type": 202,
+            "path": "BaseThemes/CY19SU12.json",
+            "name": "CY19SU12"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ReportSection",
+      "displayName": "Housing overview",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "width": 1250,
+          "height": 50,
+          "z": 0,
+          "tabOrder": 0,
+          "config": "{\"name\":\"dc8084a464014fdb966b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":8,\"width\":1250,\"height\":50,\"z\":0,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"projections\":{},\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Housing market overview\",\"textStyle\":{\"fontSize\":\"27pt\",\"color\":\"#17394D\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 66,
+          "z": 1,
+          "width": 398,
+          "height": 105,
+          "tabOrder": 1,
+          "config": "{\"name\":\"c7d28f7f2ba24a78b2e2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":66,\"z\":1,\"width\":398,\"height\":105,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Housing_data.Total properties\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"Housing_data\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Total properties\"},\"Name\":\"Housing_data.Total properties\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}},\"precision\":{\"expr\":{\"Literal\":{\"Value\":\"0L\"}}}}}],\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total listings'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"13D\"}}}}}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 435,
+          "y": 66,
+          "z": 2,
+          "width": 398,
+          "height": 105,
+          "tabOrder": 2,
+          "config": "{\"name\":\"6e386cf85ee9437b9e9e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":435,\"y\":66,\"z\":2,\"width\":398,\"height\":105,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Housing_data.Very Good condition\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"Housing_data\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Very Good condition\"},\"Name\":\"Housing_data.Very Good condition\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}},\"precision\":{\"expr\":{\"Literal\":{\"Value\":\"0L\"}}}}}],\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Very Good condition'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"13D\"}}}}}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 850,
+          "y": 66,
+          "z": 3,
+          "width": 398,
+          "height": 105,
+          "tabOrder": 3,
+          "config": "{\"name\":\"aca51fc7ff3d4bf3b06f\",\"layouts\":[{\"id\":0,\"position\":{\"x\":850,\"y\":66,\"z\":3,\"width\":398,\"height\":105,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Housing_data.Bad condition\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"Housing_data\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Bad condition\"},\"Name\":\"Housing_data.Bad condition\"}]},\"objects\":{\"labels\":[{\"properties\":{\"labelDisplayUnits\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}},\"precision\":{\"expr\":{\"Literal\":{\"Value\":\"0L\"}}}}}],\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Bad condition \\u00b7 code 0'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"13D\"}}}}}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 185,
+          "z": 4,
+          "width": 610,
+          "height": 245,
+          "tabOrder": 4,
+          "config": "{\"name\":\"538a7df943cf46aa937a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":185,\"z\":4,\"width\":610,\"height\":245,\"tabOrder\":4}}],\"singleVisual\":{\"visualType\":\"clusteredBarChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Housing_data.bedrooms\"}],\"Y\":[{\"queryRef\":\"Housing_data.Total properties\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"Housing_data\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"bedrooms\"},\"Name\":\"Housing_data.bedrooms\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Total properties\"},\"Name\":\"Housing_data.Total properties\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"bedrooms\"}}}]},\"objects\":{},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Listings by bedroom count'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"13D\"}}}}}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 644,
+          "y": 185,
+          "z": 5,
+          "width": 605,
+          "height": 245,
+          "tabOrder": 5,
+          "config": "{\"name\":\"88deb86e752b47888195\",\"layouts\":[{\"id\":0,\"position\":{\"x\":644,\"y\":185,\"z\":5,\"width\":605,\"height\":245,\"tabOrder\":5}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Housing_data.Renovation Status\"}],\"Y\":[{\"queryRef\":\"Housing_data.Total properties\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"Housing_data\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Renovation Status\"},\"Name\":\"Housing_data.Renovation Status\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Total properties\"},\"Name\":\"Housing_data.Total properties\"}]},\"objects\":{\"labels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"labelStyle\":{\"expr\":{\"Literal\":{\"Value\":\"'Percent of total'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Share of listings by renovation status'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"13D\"}}}}}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 445,
+          "z": 6,
+          "width": 610,
+          "height": 270,
+          "tabOrder": 6,
+          "config": "{\"name\":\"e836c79ed8f64a01a75d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":445,\"z\":6,\"width\":610,\"height\":270,\"tabOrder\":6}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Housing_data.yr_built\"}],\"Y\":[{\"queryRef\":\"Housing_data.Total properties\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"Housing_data\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"yr_built\"},\"Name\":\"Housing_data.yr_built\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Total properties\"},\"Name\":\"Housing_data.Total properties\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"yr_built\"}}}]},\"objects\":{},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Listings by year built'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"13D\"}}}}}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 644,
+          "y": 445,
+          "z": 7,
+          "width": 605,
+          "height": 270,
+          "tabOrder": 7,
+          "config": "{\"name\":\"bba5e0265ade4dd2a195\",\"layouts\":[{\"id\":0,\"position\":{\"x\":644,\"y\":445,\"z\":7,\"width\":605,\"height\":270,\"tabOrder\":7}}],\"singleVisual\":{\"visualType\":\"filledMap\",\"projections\":{\"Category\":[{\"queryRef\":\"Housing_data.Property location\"}],\"Tooltips\":[{\"queryRef\":\"Housing_data.Total properties\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"h\",\"Entity\":\"Housing_data\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Property location\"},\"Name\":\"Housing_data.Property location\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"h\"}},\"Property\":\"Total properties\"},\"Name\":\"Housing_data.Total properties\"}]},\"objects\":{\"dataPoint\":[{\"properties\":{\"fillRule\":{\"linearGradient3\":{\"min\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#D8ECE8'\"}}},\"value\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}}},\"mid\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#e8d166'\"}}},\"value\":{\"expr\":{\"Literal\":{\"Value\":\"5000D\"}}}},\"max\":{\"color\":{\"expr\":{\"Literal\":{\"Value\":\"'#096560'\"}}},\"value\":{\"expr\":{\"Literal\":{\"Value\":\"35000D\"}}}},\"nullColoringStrategy\":{\"strategy\":{\"expr\":{\"Literal\":{\"Value\":\"'asZero'\"}}}}}},\"showAllDataPoints\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}},{\"properties\":{\"fill\":{\"solid\":{\"color\":{\"expr\":{\"FillRule\":{\"Input\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Housing_data\"}},\"Property\":\"Total confirmed cases\"}},\"FillRule\":{\"linearGradient3\":{\"min\":{\"color\":{\"Literal\":{\"Value\":\"'#D8ECE8'\"}}},\"mid\":{\"color\":{\"Literal\":{\"Value\":\"'midColor'\"}}},\"max\":{\"color\":{\"Literal\":{\"Value\":\"'#096560'\"}}},\"nullColoringStrategy\":{\"strategy\":{\"Literal\":{\"Value\":\"'asZero'\"}}}}}}}}}}},\"selector\":{\"data\":[{\"dataViewWildcard\":{\"matchingOption\":1}}]}}],\"mapStyles\":[{\"properties\":{\"mapTheme\":{\"expr\":{\"Literal\":{\"Value\":\"'grayscale'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Listings by state'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"13D\"}}}}}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 720,
+          "width": 1250,
+          "height": 32,
+          "z": 8,
+          "tabOrder": 8,
+          "config": "{\"name\":\"6cd7612851c6412caae1\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":720,\"width\":1250,\"height\":32,\"z\":8,\"tabOrder\":8}}],\"singleVisual\":{\"visualType\":\"textbox\",\"projections\":{},\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Each source row counts as one listing. Condition codes: 1 = Very Good, 2 = Good, 0 = treated as Bad.\",\"textStyle\":{\"fontSize\":\"11pt\",\"color\":\"#17394D\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 760
+    }
+  ],
+  "config": "{\"version\":\"5.32\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY19SU12\",\"version\":\"5.8\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true}",
+  "layoutOptimization": 0
+}
