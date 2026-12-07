@@ -1,4 +1,12 @@
 # Heart Disease Dashboard: Tableau Challenge 5
+
+**Completed in Tableau, using Tableau. Krisha did not use Python for this challenge.**
+
+Krisha Parikh completed this challenge in Tableau, after finishing Tableau
+Bootcamp Levels 1 to 4. Each software was used for its own challenge:
+Tableau with Tableau, Python with Python, SQL with SQL, Power BI with
+Power BI, and Excel with Excel.
+
 I built a dashboard on heart disease risk using CDC data, looking at background
 risk factors like age, gender and race, and behavioural factors like tobacco
 use, alcohol drinking and physical inactivity. I answered the 10 questions
@@ -43,8 +51,28 @@ taught:
 - Q9 and Q10: the most common disease, and every disease in the dataset
   with its occurrences by gender.
 
-The original Tableau workbook (.twbx) is not included in this repo, so the
-workbook file itself is not here to open.
+## The real Tableau workbook
+
+Krisha's real Tableau workbook is now in this folder, as
+`Krisha_Parikh-_Tableau_Challenge__1.twbx`. It was built by Krisha in
+Tableau, and it opens in Tableau Desktop. It contains 10 worksheets,
+Q1 to Q10, and 6 dashboards: Heart disease overview, Survey overview,
+Race and sex, Age and sex, Behaviour by age, and Disease burden. The
+workbook bundles the cleaned survey data, and that bundled file is byte
+identical to the original CDC source file used for the challenge,
+`Heart_2020_cleaned_0_hnff.csv`, 319,795 rows.
+
+## A note on the Python files in this folder — verification only, not Krisha's method
+
+The Python files in this folder (`analysis.py`, `results/`, and the
+matplotlib charts in `charts/`) were added later by Muse to reproduce and
+verify the same 10 answers from the same CDC dataset. The real workbook
+arrived later, and the Python files stay here only so anyone can check
+the answers exactly. They are NOT Krisha's original Tableau work, and
+Krisha did not use Python for this challenge.
+The charts in `charts/` are matplotlib reproductions, not Tableau exports.
+The answers below are the challenge answers; the Python files exist only
+so anyone can check them exactly.
 
 ## Answers
 
@@ -128,11 +156,27 @@ workbook file itself is not here to open.
     Male. Skin cancer is almost even: 15,023 Female vs 14,796 Male.
 
 ## Files
+
+- `Krisha_Parikh-_Tableau_Challenge__1.twbx`: Krisha's real Tableau
+  workbook, with 10 worksheets and 6 dashboards. Open it in Tableau
+  Desktop.
+- `analysis.py` — the verification script added later (see the note
+  above). It is not Krisha's Tableau work.
 - `results/` — one CSV per question, `q01` to `q10`, produced by the
   verification script.
 - `charts/` — one PNG per question, plus `dashboard_overview.png`,
   which puts Q1, Q5, Q7 and Q9 together on one page. These are
   matplotlib reproductions, not Tableau exports.
+
+## How to reproduce the verification (not how the challenge was done)
+
+```bash
+python3 analysis.py        # writes results/ and charts/
+python3 restyle_charts.py  # applies the shared dashboard styling to the charts
+```
+
+It expects the source CSV (`Heart_2020_cleaned_0_hnff.csv`) next to the
+script or at `~/workspace/user/files/Heart_2020_cleaned_0_hnff.csv`.
 
 Author: Krisha Parikh, Toronto Metropolitan University,
 BComm Economics and Management Science

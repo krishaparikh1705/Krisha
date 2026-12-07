@@ -1,5 +1,10 @@
 # SQL Challenge 5 — Sample Supermarket Dataset
 
+**Completed in SQL, using SQL (SQLite). No Python was used to solve
+this challenge.** The tables were created and the ten questions were
+answered in SQL; the CSVs were loaded with `load_data.sql`, which
+uses sqlite3's own `.import` and SQL expressions only.
+
 I built this in a bootcamp challenge using a retailer dataset from Kaggle
 (sample supermarket data). The goal was to create 3 tables, define the data
 types and the relationships between them, import the CSVs, and answer 10
@@ -23,8 +28,8 @@ against the loaded database.
 
 `challenge5.sql` has the CREATE TABLE statements in the exact column order
 from the instructions, then all 10 queries. `challenge5.db` is the loaded
-SQLite database, `load_data.py` is the script that built it, and `results/`
-has one CSV per query.
+SQLite database, `load_data.sql` is the SQL-only script that built it,
+and `results/` has one CSV per query.
 
 ## Cleaning decisions (the data did not match the instructions exactly)
 
@@ -43,9 +48,11 @@ has one CSV per query.
   for Order_Code. Discount stays DECIMAL(3,1) as instructed.
 - **Encoding:** the files are latin-1, not UTF-8. Customer names like
   Roy Französisch, Resi Pölking and Anna Häberlin have accented letters,
-  so reading the files as UTF-8 fails. The loader reads them as latin-1.
+  so reading the files as UTF-8 fails. The CSVs are converted to UTF-8
+  with `iconv` before loading (see `load_data.sql`).
 - **Names with apostrophes** (e.g. Sean O'Donnell) are handled by
-  parameterised inserts, not by pasting values into SQL strings.
+  sqlite3's CSV import, which reads quoted fields correctly, not by
+  pasting values into SQL strings.
 
 ## What I found checking the foreign keys (important)
 
@@ -79,15 +86,29 @@ understate every region's sales.
 9. **Total orders by year:** 2019: 969, 2020: 1,038, 2021: 1,315, 2022: 607
 10. **Top 10 Furniture customers (by Furniture sales):** #1 is Joe Elijah (JE-15715), Colorado, $5,671.00 — full top 10 in `results/q10_top10_furniture_customers.csv`
 
-## How to reproduce
+## How to reproduce (sqlite3 only, no Python)
 
 ```bash
-python3 load_data.py   # builds challenge5.db from data/Customers.csv, data/Orders.csv, data/Sales.csv (not included)
+# 1. Put the three source CSVs in data/ (not included):
+#      data/Customers.csv, data/Orders.csv, data/Sales.csv
+#    The source files are latin-1; convert them to UTF-8 first:
+#      iconv -f latin1 -t utf-8 Customers.csv > data/Customers.csv
+#      iconv -f latin1 -t utf-8 Orders.csv    > data/Orders.csv
+#      iconv -f latin1 -t utf-8 Sales.csv     > data/Sales.csv
+# 2. Rebuild the database from scratch:
+sqlite3 challenge5.db < load_data.sql
 ```
 
-Then run the ten queries in `challenge5.sql` against `challenge5.db`
-(the CREATE TABLE statements at the top are already applied by the
-loader). The query outputs are in `results/`, one CSV per query.
+Then run the ten queries in `challenge5.sql` against `challenge5.db`.
+The query outputs are in `results/`, one CSV per query.
+
+**History note:** an earlier Python loader (`load_data.py`, written by
+Muse) used to do this load. It was replaced on Dec 5, 2026 by
+`load_data.sql` and moved to `../verification-archive/sql-challenge-5/load_data.py`,
+kept for reference only. Rebuilding with `load_data.sql` was verified
+against the original database: identical row counts (793 Customers,
+3,929 Orders, 5,004 Sales), identical data rows, and all ten queries
+reproduce the `results/` CSVs exactly.
 
 Author: Krisha Parikh, Toronto Metropolitan University,
 BComm Economics and Management Science

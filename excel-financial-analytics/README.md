@@ -1,7 +1,38 @@
 # Excel Financial Analytics Challenge — AI Job Market, NVIDIA & Bond Pricing
 
-The challenge has three parts: an AI job market salary analysis, an NVIDIA stock analysis, and
-a bond pricing and duration model. 
+**Completed in Excel, using Excel.** The finished workbook is
+`Krisha_Financial_Analytics_Challenge_Completed.xlsx` in this folder,
+built from the blank challenge template with real Excel formulas:
+`Job Market Analyze` uses Data Validation dropdowns with AVERAGEIFS and
+INDEX/MATCH lookups against the dataset and the reference sheet; three
+real pivot tables and pivot charts cover average years of experience by
+job title, count of postings by job title, and sum of salary by job
+title and experience level; the `Dashboards` sheet holds the charts;
+NVIDIA daily returns use structured table references with AVERAGE,
+STDEV.S, VAR.S, MIN, MAX and COUNT summary statistics and a portfolio
+scenario table for weights 10% to 100%; the bond model uses a
+semi-annual coupon frequency (assumed and labelled, the template left
+it blank), cash-flow schedule formulas, and a 2-input Data Table for
+bond price sensitivity (coupon rate x YTM). A true Excel slicer could
+not be created by the tooling used to build the file, so Data
+Validation dropdowns drive the lookups instead — a slicer can be
+inserted in Excel (Insert > Slicer) if required. The Data Table is a
+real Excel Data Table; it calculates when the file is opened in Excel.
+
+**Honest note:** this completed workbook is my Excel work, and I am
+not claiming a pass or a badge here — the graded TMU TRSM challenge
+submission is separate and this file was not submitted for it. The
+Python files in this folder (`analysis.py`, `charts.py`, `results/`,
+and the matplotlib charts in `charts/`) are Muse's earlier portfolio
+reproduction and verification of the same analysis, added before the
+Excel workbook was completed. They are NOT the Excel work itself and
+were kept only so the numbers could be checked against the workbook.
+
+The challenge has three parts: an AI job market salary analysis, an
+NVIDIA stock analysis, and a bond pricing and duration model. The Excel
+techniques the challenge teaches (XLOOKUP, AVERAGEIFS, Data Validation,
+PivotTables and Pivot Charts, Slicers, What-If Analysis with Data
+Tables) are the methods this workbook follows.
 
 ## The datasets
 
@@ -135,14 +166,26 @@ a bond pricing and duration model.
 
 ## Files
 
-- `analysis.py` — the full analysis (pandas). Run it with `python3 analysis.py`.
+- `Krisha_Financial_Analytics_Challenge_Completed.xlsx` — the completed
+  challenge workbook, in Excel. Open it in Excel; all calculated cells
+  are formulas. `build_completed_workbook.py` is the script that built
+  it from the blank template.
+- `analysis.py` — Muse's earlier Python reproduction of the analysis
+  (pandas), kept for verification only. Run it with `python3 analysis.py`.
 - `charts.py` — all charts (matplotlib), reading only the result CSVs.
 - `results/` — one CSV per question (q01 to q12, plus the daily return
-  series q07b).
+  series q07b). These were the check targets for the workbook's figures.
 - `charts/` — the chart PNGs (local only; binary files are not pushed to
   GitHub — see the portfolio card for the gallery images).
 
 ## How to reproduce
+
+The Excel work is reproduced by opening
+`Krisha_Financial_Analytics_Challenge_Completed.xlsx` in Excel and
+checking the formulas; the workbook was verified against `results/`
+(473 checks in LibreOffice, all matching).
+
+The earlier Python verification can still be rerun:
 
 ```bash
 python3 analysis.py   # writes results/
