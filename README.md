@@ -54,7 +54,7 @@ Each folder's README names its source file:
 - Tableau Heart Disease: `Heart_2020_cleaned_0_hnff.csv` (not included)
 - Power BI Housing: `Copy_of_Housing_dataset.xlsx`, sheet `kc_house_data`
   (the cleaned table is included as `housing_data_cleaned.csv`)
-- Excel Financial Analytics: `Financial_Analytics_Challenge_v1.xlsx`(not included)
+- Excel Financial Analytics: `Financial_Analytics_Challenge_v1.xlsx` (not included)
 
 
 ## Honest notes
