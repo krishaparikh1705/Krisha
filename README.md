@@ -46,18 +46,16 @@ python3 charts.py
 
 ## Data notes
 
-The source datasets are **not included** in this repo. Each folder's README
-names its source file:
+Each folder's README names its source file:
 
 - Student Performance: `StudentsPerformance.csv` (not included)
 - SQL Challenge 5: `Customers.csv`, `Orders.csv`, `Sales.csv` in a `data/`
-  folder (Kaggle sample supermarket dataset, not included)
-- Tableau Heart Disease: `Heart_2020_cleaned_0_hnff.csv` (CDC data via
-  Kaggle, not included)
+  folder (not included)
+- Tableau Heart Disease: `Heart_2020_cleaned_0_hnff.csv` (not included)
 - Power BI Housing: `Copy_of_Housing_dataset.xlsx`, sheet `kc_house_data`
   (the cleaned table is included as `housing_data_cleaned.csv`)
-- Excel Financial Analytics: `Financial_Analytics_Challenge_v1.xlsx`
-  (TMU TRSM Bootcamps, not included)
+- Excel Financial Analytics: `Financial_Analytics_Challenge_v1.xlsx`(not included)
+
 
 ## Honest notes
 
@@ -89,5 +87,4 @@ Each project keeps the problems visible instead of hiding them:
   assumption. The NVIDIA Daily Return column was entirely blank in the
   template, so the returns were calculated from Adj Close.
 
-Author: Krisha Parikh, Toronto Metropolitan University,
-BComm Economics and Management Science
+Author: Krisha Parikh
